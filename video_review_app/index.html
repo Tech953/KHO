@@ -92,6 +92,27 @@
       <h2>Workflow checklist</h2>
       <div id="checklist"></div>
       <div class="actions">
+        <div class="gif-export">
+          <strong>Make GIF</strong>
+          <label>Width
+            <select id="gifWidth">
+              <option value="480" selected>480 px</option>
+              <option value="320">320 px</option>
+              <option value="640">640 px</option>
+            </select>
+          </label>
+          <label>Frame rate
+            <select id="gifFps">
+              <option value="8">8 fps</option>
+              <option value="10" selected>10 fps</option>
+              <option value="12">12 fps</option>
+              <option value="15">15 fps</option>
+            </select>
+          </label>
+          <button id="makeGif" type="button">Make GIF</button>
+          <progress id="gifProgress" max="1" value="0" hidden></progress>
+          <span id="gifStatus" class="muted" role="status" aria-live="polite"></span>
+        </div>
         <button id="saveProject" type="button">Save locally</button>
         <button id="exportJson" type="button">Export JSON report</button>
         <button id="previewReport" type="button">Preview report</button>
@@ -123,6 +144,7 @@
     <p>Prototype rule set: cutting/ordering, framing motion, speed changes, transitions, text overlays, and source-audio edits are in scope. New AI imagery, retouching/relighting, greenscreen/background replacement, color grading/filters/LUTs, generated title animation, and added non-source audio are prohibited.</p>
   </footer>
 
+  <script src="vendor/gif.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
