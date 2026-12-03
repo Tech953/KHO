@@ -117,3 +117,10 @@ This version does **not** perform frame-by-frame computer vision or audio proven
 2. reviewer-marked observed violations.
 
 A production version can add local or API-based video analysis, clip provenance matching, transcript comparison, and model-assisted rubric drafting without changing the workflow or policy gate.
+
+
+## Make GIF (added)
+
+The generated edit can be exported as an animated GIF from the captured review range. Set both the start and end with the video controls, choose an output width (320/480/640 px) and frame rate (8/10/12/15 fps), then choose **Make GIF**. The range must be at most 10 seconds. Frames are captured from the selected edited-video File in the browser, encoded with the locally vendored gif.js library, and downloaded as `clipscope-gif-YYYY-MM-DD-HHmm.gif`. No video or GIF data is uploaded. The GIF option does not modify the JSON report schema or rubric.
+
+The encoder and worker are vendored in `vendor/`; the worker source is also loaded from a Blob URL so direct `file://` opening does not depend on a cross-origin worker URL.
